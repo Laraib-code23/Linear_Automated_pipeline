@@ -65,3 +65,6 @@ If the X post is 280 characters or more, the workflow stops with an error and as
 ## Prompt
 
 The workflow uses a role-task-format prompt. It instructs Claude to act as a social media copywriter, create three drafts, follow each platform’s length and style rules, avoid unsupported claims, and return valid JSON.
+
+## Screenshots
+Here I added the screenshots of my assignments

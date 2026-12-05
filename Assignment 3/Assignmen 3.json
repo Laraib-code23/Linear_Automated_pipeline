@@ -1,0 +1,273 @@
+{
+  "name": "Assignmen 3",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "46e08c71-4b96-4cdd-91cc-653cb92ba07b",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -768,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e6111cc1-89f2-4062-8c0a-c7809d3c9413",
+              "name": "idea",
+              "value": "A university club hosting a beginner-friendly AI workshp",
+              "type": "string"
+            },
+            {
+              "id": "aa155244-7eff-4a14-a77c-48e05c40a134",
+              "name": "tone",
+              "value": "Energetic,inclusive,practical",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "152be4a7-537b-4b56-b421-01fb4ac73a31",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -512,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert social media copywriter.\n\nTASK:\nCreate three ready-to-post drafts from the idea and tone provided.\n\nINPUT:\nIdea: {{ $json.idea }}\nTone: {{ $json.tone }}\n\nREQUIREMENTS:\n1. LinkedIn:\n- Professional, clear, and useful.\n- Use 2 to 4 short paragraphs.\n- No more than 1,300 characters.\n- Include one strong opening line.\n- End with a thoughtful question or call to action.\n- Do not use hashtags.\n\n2. X:\n- Casual, punchy, and attention-grabbing.\n- Must be strictly under 280 characters, including spaces, punctuation, emojis, and line breaks.\n- Include no more than 2 hashtags.\n- Do not exceed the character limit under any circumstances.\n\n3. Instagram:\n- Conversational and engaging.\n- Use 2 to 4 short paragraphs or line breaks.\n- Include 5 to 8 relevant hashtags at the end.\n- Make the first line attention-grabbing.\n\nRULES:\n- Use the requested tone consistently across all three posts.\n- Do not invent statistics, customer testimonials, awards, or product claims.\n- Keep each draft distinct in style and platform fit.\n- Return only valid JSON matching the required schema.\n\nReturn JSON with exactly these fields:\n{\n  \"linkedin\": \"\",\n  \"x\": \"\",\n  \"instagram\": \"\"\n}",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "id": "8f638b34-317f-4853-ad8d-8225fc1f609f",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -272,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "id": "55cf0f34-7d78-422d-87de-42eb4475de6a",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        -256,
+        176
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"linkedin\": {\n      \"type\": \"string\"\n    },\n    \"x\": {\n      \"type\": \"string\"\n    },\n    \"instagram\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"linkedin\",\n    \"x\",\n    \"instagram\"\n  ],\n  \"additionalProperties\": false\n}"
+      },
+      "id": "25f6825a-70fe-44af-9d96-4c9b909fd122",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -112,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5fd3d291-d1f3-484b-9f7e-c41c7b72d20d",
+              "leftValue": "={{ $json.output.x.length }}",
+              "rightValue": 280,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0117e2d9-751e-433c-bb29-936fd926819b",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        96,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c516f57-3178-442a-97ca-725b04f85f1c",
+              "name": "linkedin",
+              "value": "={{ $json.output.linkedin }}",
+              "type": "string"
+            },
+            {
+              "id": "59a2623d-a9d6-48d6-853b-83a79faa11cd",
+              "name": "instagram",
+              "value": "={{ $json.output.instagram }}",
+              "type": "string"
+            },
+            {
+              "id": "ce52efa0-ae54-4e4b-876b-7da4179e3cd1",
+              "name": "x",
+              "value": "={{ $json.output.x }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a3e346dd-a3f4-4f1d-8a67-b95fd1ac25bc",
+      "name": "Edit Fields1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        336,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "X draft is 280 characters or longer. Regenerate with a shorter X post."
+      },
+      "id": "15a92da3-d474-4a28-a511-c5e32c518fdf",
+      "name": "Stop and Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        336,
+        80
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0754efb3-71c7-4f49-91f2-76a8ba92f717",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "85925d4aac9d12046f42750d94ceac3ce0667e0aa7c0dc701898fafcde833c61"
+  },
+  "nodeGroups": [],
+  "id": "iLlIFMrWLAFTjrfd",
+  "tags": []
+}

@@ -70,13 +70,25 @@ The workflow uses a role-task-format prompt. It instructs Claude to act as a soc
 Here I added the screenshots of my assignments.
 
  image_1: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_1.jpeg
+
  image_2: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_2.jpeg
+ 
  image_3: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_3.jpeg
+ 
  image_4: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_4.jpeg
+ 
  image_5: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_5.jpeg
+ 
+ 
  image_6: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_6.jpeg
+ 
  image_7: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_7.jpeg
- image_8: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_8.jpeg
+
+image_8: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_8.jpeg
+ 
+
  image_9: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_19.jpeg
+ 
  image_10: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_1.jpeg
+ 
  image_11: https://github.com/Laraib-code23/Linear_Automated_pipeline/blob/main/Assignment%203/screenshots/ss_11.jpeg
